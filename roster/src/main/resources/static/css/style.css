@@ -1,0 +1,122 @@
+/* ============================================================
+   学生名簿アプリ 共通スタイル
+   static フォルダのファイルは、そのままのURLで配信される
+   (例:static/css/style.css → http://localhost:8080/css/style.css)
+   ============================================================ */
+
+:root {
+  --main: #2f6f4e;      /* メインカラー(深緑) */
+  --main-dark: #22513a;
+  --bg: #f6f7f5;
+  --text: #222;
+  --muted: #666;
+  --border: #d9ddd8;
+  --danger: #c0392b;
+  --ok-bg: #e6f2ea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* ---------- ヘッダー・フッター ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: var(--main);
+}
+.site-header a { color: #fff; text-decoration: none; }
+.site-header .logo { font-weight: bold; font-size: 1.2rem; }
+.site-header nav a { margin-left: 18px; }
+.site-header nav a:hover { text-decoration: underline; }
+
+.site-footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px;
+}
+
+/* ---------- 本文 ---------- */
+.container {
+  max-width: 880px;
+  margin: 32px auto;
+  padding: 24px 32px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+}
+h1 { margin-top: 0; font-size: 1.6rem; color: var(--main-dark); }
+
+/* ---------- 表 ---------- */
+table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--ok-bg); }
+tbody tr:hover { background: #fafbf9; }
+.count { color: var(--muted); }
+
+/* ---------- ボタン・リンク ---------- */
+button, .button {
+  display: inline-block;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  background: var(--main);
+  color: #fff;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, .button:hover { background: var(--main-dark); }
+.button.secondary { background: #888; }
+button.danger { background: var(--danger); }
+
+.actions { display: flex; gap: 12px; align-items: center; margin-top: 20px; }
+.actions form { margin: 0; }
+
+/* ---------- メッセージ ---------- */
+.message {
+  padding: 10px 14px;
+  background: var(--ok-bg);
+  border-left: 4px solid var(--main);
+}
+.error { color: var(--danger); margin: 0 0 8px; font-size: .9rem; }
+
+/* ---------- 検索 ---------- */
+.search { display: flex; gap: 8px; align-items: center; }
+.search input { flex: 1; }
+
+/* ---------- フォーム ---------- */
+.form label { display: block; margin-top: 14px; font-weight: bold; }
+input, select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+.search input { display: inline-block; width: auto; margin: 0; }
+
+/* ---------- 詳細 ---------- */
+.detail { display: grid; grid-template-columns: 8em 1fr; gap: 8px 16px; }
+.detail dt { font-weight: bold; color: var(--muted); }
+.detail dd { margin: 0; }
+
+/* ---------- API テスト画面 ---------- */
+pre {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 14px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: .9rem;
+}

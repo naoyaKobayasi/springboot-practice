@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!--
+  【配布用】学生一覧の素の HTML です。授業で次の Thymeleaf を書き足します。
+    第3回:th:each(行の繰り返し)、th:text、th:href、th:if / th:unless、フラグメント
+    第4回:検索フォーム(th:action、th:value)
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学生一覧 | 学生名簿</title>
+  <link rel="stylesheet" href="../../static/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/students">🎓 学生名簿</a>
+    <nav>
+      <a href="/students">一覧</a>
+      <a href="/students/new">新規登録</a>
+      <a href="/api-test.html">API テスト</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>学生一覧</h1>
+
+    <!-- 登録・削除後のメッセージ -->
+    <p class="message">メッセージ</p>
+
+    <!-- 【第4回】氏名で検索 -->
+    <form class="search" action="/students" method="get">
+      <input type="text" name="keyword" placeholder="氏名で検索">
+      <button type="submit">検索</button>
+      <a href="/students">クリア</a>
+    </form>
+
+    <!-- 0件のときに表示する -->
+    <p>該当する学生はいません。</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>学籍番号</th>
+          <th>氏名</th>
+          <th>学年</th>
+          <th>学科</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- この1行を、学生の人数だけ繰り返す -->
+        <tr>
+          <td>2401001</td>
+          <td>山田 太郎</td>
+          <td>1年</td>
+          <td>情報工学科</td>
+          <td><a href="/students/1">詳細</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="count">全 0 件</p>
+    <a class="button" href="/students/new">+ 新規登録</a>
+  </main>
+
+  <footer class="site-footer">
+    <small>Spring Boot 講義サンプル — roster</small>
+  </footer>
+</body>
+</html>

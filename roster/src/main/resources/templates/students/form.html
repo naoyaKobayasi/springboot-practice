@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!--
+  【配布用】登録・編集フォームの素の HTML です。授業で次の Thymeleaf を書き足します。
+    第3回:th:object、th:field、th:errors、学科の選択肢(th:each)
+    第4回:新規/編集で送信先と見出しを切り替える
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新規登録 | 学生名簿</title>
+  <link rel="stylesheet" href="../../static/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/students">🎓 学生名簿</a>
+    <nav>
+      <a href="/students">一覧</a>
+      <a href="/students/new">新規登録</a>
+      <a href="/api-test.html">API テスト</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>学生の新規登録</h1>
+
+    <form action="/students" method="post" class="form">
+
+      <label>学籍番号(数字7桁)
+        <input type="text" id="studentNo" name="studentNo" placeholder="2401001">
+      </label>
+      <p class="error">エラー</p>
+
+      <label>氏名
+        <input type="text" id="name" name="name" placeholder="山田 太郎">
+      </label>
+      <p class="error">エラー</p>
+
+      <label>フリガナ
+        <input type="text" id="nameKana" name="nameKana" placeholder="ヤマダ タロウ">
+      </label>
+      <p class="error">エラー</p>
+
+      <label>学年
+        <select id="grade" name="grade">
+          <option value="">選択してください</option>
+          <option value="1">1年</option>
+          <option value="2">2年</option>
+          <option value="3">3年</option>
+          <option value="4">4年</option>
+        </select>
+      </label>
+      <p class="error">エラー</p>
+
+      <label>学科
+        <select id="department" name="department">
+          <option value="">選択してください</option>
+          <option value="情報工学科">情報工学科</option>
+        </select>
+      </label>
+      <p class="error">エラー</p>
+
+      <label>メールアドレス
+        <input type="email" id="email" name="email" placeholder="yamada@example.com">
+      </label>
+      <p class="error">エラー</p>
+
+      <div class="actions">
+        <button type="submit">登録する</button>
+        <a class="button secondary" href="/students">キャンセル</a>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <small>Spring Boot 講義サンプル — roster</small>
+  </footer>
+</body>
+</html>

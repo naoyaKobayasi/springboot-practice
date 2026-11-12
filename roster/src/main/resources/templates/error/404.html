@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!-- 【配布用】templates/error/404.html を置くと、404 のときに自動でこの画面になる -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ページが見つかりません | 学生名簿</title>
+  <link rel="stylesheet" href="../../static/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/students">🎓 学生名簿</a>
+    <nav>
+      <a href="/students">一覧</a>
+      <a href="/students/new">新規登録</a>
+      <a href="/api-test.html">API テスト</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>404 — ページが見つかりません</h1>
+    <p>指定された学生、またはページは存在しません。</p>
+    <a class="button" href="/students">一覧へ戻る</a>
+  </main>
+  <footer class="site-footer">
+    <small>Spring Boot 講義サンプル — roster</small>
+  </footer>
+</body>
+</html>

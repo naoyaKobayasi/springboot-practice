@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!--
+  【配布用】共通部品(ヘッダー・フッター)の素の HTML です。
+  第3回で th:fragment を付けて、各画面から読み込めるようにします。
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学生名簿</title>
+  <link rel="stylesheet" href="../../static/css/style.css">
+</head>
+
+<body>
+  <!-- ヘッダー部品 -->
+  <header class="site-header">
+    <a class="logo" href="/students">🎓 学生名簿</a>
+    <nav>
+      <a href="/students">一覧</a>
+      <a href="/students/new">新規登録</a>
+      <a href="/api-test.html">API テスト</a>
+    </nav>
+  </header>
+
+  <!-- フッター部品 -->
+  <footer class="site-footer">
+    <small>Spring Boot 講義サンプル — roster</small>
+  </footer>
+</body>
+</html>

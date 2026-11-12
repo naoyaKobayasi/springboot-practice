@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!-- 【第5回】JavaScript の fetch で Web API を呼び出すテスト画面 -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API テスト | 学生名簿</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/students">🎓 学生名簿</a>
+    <nav><a href="/students">一覧</a></nav>
+  </header>
+
+  <main class="container">
+    <h1>Web API テスト</h1>
+
+    <h2>① GET /api/students(一覧)</h2>
+    <button id="btnList">一覧を取得</button>
+    <ul id="studentList"></ul>
+
+    <h2>② POST /api/students(登録)</h2>
+    <form id="addForm" class="form">
+      <label>学籍番号 <input name="studentNo" placeholder="2405001"></label>
+      <label>氏名 <input name="name" placeholder="中村 翔"></label>
+      <label>学年 <input name="grade" type="number" min="1" max="4" value="1"></label>
+      <label>学科 <input name="department" value="情報工学科"></label>
+      <div class="actions"><button type="submit">登録</button></div>
+    </form>
+
+    <h2>レスポンス</h2>
+    <pre id="result">(ここに結果が表示されます)</pre>
+  </main>
+
+  <script>
+    const result = document.getElementById('result');
+
+    // 結果を見やすく表示する
+    function show(status, data) {
+      result.textContent = 'HTTP ' + status + '\n' + JSON.stringify(data, null, 2);
+    }
+
+    // ① 一覧取得
+    document.getElementById('btnList').addEventListener('click', async () => {
+      const res = await fetch('/api/students');
+      const students = await res.json();
+      show(res.status, students);
+
+      const ul = document.getElementById('studentList');
+      ul.innerHTML = '';
+      students.forEach(s => {
+        const li = document.createElement('li');
+        li.textContent = s.studentNo + ' ' + s.name + '(' + s.grade + '年・' + s.department + ')';
+        ul.appendChild(li);
+      });
+    });
+
+    // ② 登録
+    document.getElementById('addForm').addEventListener('submit', async (e) => {
+      e.preventDefault(); // 画面遷移を止める
+      const form = new FormData(e.target);
+      const body = {
+        studentNo: form.get('studentNo'),
+        name: form.get('name'),
+        grade: Number(form.get('grade')),
+        department: form.get('department')
+      };
+      const res = await fetch('/api/students', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      show(res.status, await res.json());
+    });
+  </script>
+</body>
+</html>

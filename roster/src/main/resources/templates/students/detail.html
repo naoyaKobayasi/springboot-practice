@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!--
+  【配布用】学生詳細の素の HTML です。授業で次の Thymeleaf を書き足します。
+    第3回:th:object と *{...}、th:text
+    第4回:編集リンク・削除フォーム(th:href、th:action)
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学生詳細 | 学生名簿</title>
+  <link rel="stylesheet" href="../../static/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/students">🎓 学生名簿</a>
+    <nav>
+      <a href="/students">一覧</a>
+      <a href="/students/new">新規登録</a>
+      <a href="/api-test.html">API テスト</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>学生詳細</h1>
+    <p class="message">メッセージ</p>
+
+    <dl class="detail">
+      <dt>学籍番号</dt><dd>2401001</dd>
+      <dt>氏名</dt><dd>山田 太郎</dd>
+      <dt>フリガナ</dt><dd>ヤマダ タロウ</dd>
+      <dt>学年</dt><dd>1年</dd>
+      <dt>学科</dt><dd>情報工学科</dd>
+      <dt>メール</dt><dd>yamada@example.com</dd>
+    </dl>
+
+    <div class="actions">
+      <a class="button" href="/students">一覧へ戻る</a>
+      <!-- 【第4回】編集・削除 -->
+      <a class="button" href="/students/1/edit">編集</a>
+      <form action="/students/1/delete" method="post"
+            onsubmit="return confirm('本当に削除しますか?');">
+        <button type="submit" class="danger">削除</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <small>Spring Boot 講義サンプル — roster</small>
+  </footer>
+</body>
+</html>
