@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <!--
   【配布用】学生一覧の素の HTML です。授業で次の Thymeleaf を書き足します。
     第3回:th:each(行の繰り返し)、th:text、th:href、th:if / th:unless、フラグメント
@@ -9,7 +9,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>学生一覧 | 学生名簿</title>
-  <link rel="stylesheet" href="../../static/css/style.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
   <header class="site-header">
@@ -35,9 +35,9 @@
     </form>
 
     <!-- 0件のときに表示する -->
-    <p>該当する学生はいません。</p>
+    <p th:if="${students.isEmpty()}">該当する学生はいません。</p>
 
-    <table>
+    <table th:unless="${students.isEmpty()}">
       <thead>
         <tr>
           <th>学籍番号</th>
@@ -49,17 +49,17 @@
       </thead>
       <tbody>
         <!-- この1行を、学生の人数だけ繰り返す -->
-        <tr>
-          <td>2401001</td>
-          <td>山田 太郎</td>
-          <td>1年</td>
-          <td>情報工学科</td>
-          <td><a href="/students/1">詳細</a></td>
+        <tr th:each="s : ${students}">
+          <td th:text="${s.studentNo}">2401001</td>
+          <td th:text="${s.name}">山田 太郎</td>
+          <td th:text="${s.grade}">1年</td>
+          <td th:text="${s.department}">情報工学科</td>
+          <td><a th:href="@{/students/{id}(id=${s.id})}">詳細</a></td>
         </tr>
       </tbody>
     </table>
 
-    <p class="count">全 0 件</p>
+    <p class="count" th:text="'全' + ${students.size()} + '件'">全 0 件</p>
     <a class="button" href="/students/new">+ 新規登録</a>
   </main>
 

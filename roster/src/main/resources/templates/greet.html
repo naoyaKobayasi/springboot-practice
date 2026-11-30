@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <!-- 【配布用】第3回:はじめての Thymeleaf。「ゲスト」の部分に th:text を付けます -->
 <head>
   <meta charset="UTF-8">
   <title>あいさつ</title>
-  <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
   <main class="container">
-    <h1>こんにちは、<span>ゲスト</span>さん!</h1>
+    <h1>こんにちは、<span th:text="${name}">ゲスト</span>さん!</h1>
     <p>URL の ?name= を書き換えてみよう。</p>
     <a href="/students">学生名簿へ</a>
   </main>
