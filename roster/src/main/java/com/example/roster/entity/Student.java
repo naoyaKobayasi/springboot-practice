@@ -1,0 +1,91 @@
+package com.example.roster.entity;
+
+public class Student {
+
+    private Long id;
+    // 学籍番号
+    private String studentNo;
+    // 氏名
+    private String name;
+    // フリガナ
+    private String nameKana;
+    // 学年
+    private Integer grade;
+    // 学科
+    private String depertment;
+    // メールアドレス
+    private String email;
+
+    public Student(){
+
+    }
+
+    public Student(String studentNo, String name, String nameKana, Integer grade, String depertment, String email){
+
+        this.studentNo = studentNo;
+        this.name = name;
+        this.nameKana = nameKana;
+        this.grade = grade;
+        this.depertment = depertment;
+        this.email = email;
+
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getStudentNo() {
+        return studentNo;
+    }
+
+    public void setStudentNo(String studentNo) {
+        this.studentNo = studentNo;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getNameKana() {
+        return nameKana;
+    }
+
+    public void setNameKana(String nameKana) {
+        this.nameKana = nameKana;
+    }
+
+    public Integer getGrade() {
+        return grade;
+    }
+
+    public void setGrade(Integer grade) {
+        this.grade = grade;
+    }
+
+    public String getDepertment() {
+        return depertment;
+    }
+
+    public void setDepertment(String depertment) {
+        this.depertment = depertment;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    
+}
