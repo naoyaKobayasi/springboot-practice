@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.example.roster.entity.Student;
+import com.example.roster.exception.StudentNotFoundException;
 
 @Service 
 public class StudentService {
@@ -29,5 +30,13 @@ public class StudentService {
         student.setId(nextId++);
         students.add(student);
         return student;
+    }
+
+    // １件取得
+    public Student findById(Long id) {
+        return students.stream()
+            .filter(s -> s.getId().equals(id))
+            .findFirst()
+            .orElseThrow(() -> new StudentNotFoundException(id));
     }
 }

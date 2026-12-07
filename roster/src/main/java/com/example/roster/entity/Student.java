@@ -12,7 +12,7 @@ public class Student {
     // 学年
     private Integer grade;
     // 学科
-    private String depertment;
+    private String department;
     // メールアドレス
     private String email;
 
@@ -20,13 +20,13 @@ public class Student {
 
     }
 
-    public Student(String studentNo, String name, String nameKana, Integer grade, String depertment, String email){
+    public Student(String studentNo, String name, String nameKana, Integer grade, String department, String email){
 
         this.studentNo = studentNo;
         this.name = name;
         this.nameKana = nameKana;
         this.grade = grade;
-        this.depertment = depertment;
+        this.department = department;
         this.email = email;
 
     }
@@ -71,12 +71,12 @@ public class Student {
         this.grade = grade;
     }
 
-    public String getDepertment() {
-        return depertment;
+    public String getDepartment() {
+        return department;
     }
 
-    public void setDepertment(String depertment) {
-        this.depertment = depertment;
+    public void setDepartment(String department) {
+        this.department = department;
     }
 
     public String getEmail() {

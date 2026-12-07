@@ -5,33 +5,21 @@
     第3回:th:object と *{...}、th:text
     第4回:編集リンク・削除フォーム(th:href、th:action)
 -->
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>学生詳細 | 学生名簿</title>
-  <link rel="stylesheet" href="../../static/css/style.css">
-</head>
+<head th:replace="~{fragments/layout :: head('詳細')}"></head>
 <body>
-  <header class="site-header">
-    <a class="logo" href="/students">🎓 学生名簿</a>
-    <nav>
-      <a href="/students">一覧</a>
-      <a href="/students/new">新規登録</a>
-      <a href="/api-test.html">API テスト</a>
-    </nav>
-  </header>
+  <header th:replace="~{fragments/layout :: header}"></header>
 
   <main class="container">
     <h1>学生詳細</h1>
     <p class="message">メッセージ</p>
 
-    <dl class="detail">
-      <dt>学籍番号</dt><dd>2401001</dd>
-      <dt>氏名</dt><dd>山田 太郎</dd>
-      <dt>フリガナ</dt><dd>ヤマダ タロウ</dd>
-      <dt>学年</dt><dd>1年</dd>
-      <dt>学科</dt><dd>情報工学科</dd>
-      <dt>メール</dt><dd>yamada@example.com</dd>
+    <dl class="detail" th:object="${student}">
+      <dt>学籍番号</dt><dd th:text="*{studentNo}">2401001</dd>
+      <dt>氏名</dt><dd th:text="*{name}">山田 太郎</dd>
+      <dt>フリガナ</dt><dd th:text="*{nameKana}">ヤマダ タロウ</dd>
+      <dt>学年</dt><dd th:text="*{grade}">1年</dd>
+      <dt>学科</dt><dd th:text="*{department}">情報工学科</dd>
+      <dt>メール</dt><dd th:text="*{email}">yamada@example.com</dd>
     </dl>
 
     <div class="actions">
@@ -45,8 +33,6 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <small>Spring Boot 講義サンプル — roster</small>
-  </footer>
+  <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

@@ -5,21 +5,9 @@
     第3回:th:each(行の繰り返し)、th:text、th:href、th:if / th:unless、フラグメント
     第4回:検索フォーム(th:action、th:value)
 -->
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>学生一覧 | 学生名簿</title>
-  <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
+<head th:replace="~{fragments/layout :: head('学生一覧')}"></head>
 <body>
-  <header class="site-header">
-    <a class="logo" href="/students">🎓 学生名簿</a>
-    <nav>
-      <a href="/students">一覧</a>
-      <a href="/students/new">新規登録</a>
-      <a href="/api-test.html">API テスト</a>
-    </nav>
-  </header>
+  <header th:replace="~{fragments/layout :: header}"></header>
 
   <main class="container">
     <h1>学生一覧</h1>
@@ -63,8 +51,6 @@
     <a class="button" href="/students/new">+ 新規登録</a>
   </main>
 
-  <footer class="site-footer">
-    <small>Spring Boot 講義サンプル — roster</small>
-  </footer>
+  <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
