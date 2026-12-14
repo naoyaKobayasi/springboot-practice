@@ -1,18 +1,30 @@
 package com.example.roster.entity;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 public class Student {
 
     private Long id;
+
     // 学籍番号
+    @NotBlank(message = "入力してください")
     private String studentNo;
+
     // 氏名
+    @NotBlank(message = "入力してください")
+    @Size(max = 50, message = "50文字以内で入力してください")
     private String name;
+
     // フリガナ
     private String nameKana;
+
     // 学年
     private Integer grade;
+
     // 学科
     private String department;
+    
     // メールアドレス
     private String email;
 

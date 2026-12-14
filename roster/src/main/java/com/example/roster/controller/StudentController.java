@@ -4,10 +4,14 @@ import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.roster.service.StudentService;
 import com.example.roster.entity.Student;
@@ -46,6 +50,17 @@ public class StudentController {
     public String newForm(Model model) {
         model.addAttribute("student",new Student());
         return "students/form";
+    }
+
+    // 登録実行 POST /students
+    @PostMapping
+    public String create(@Validated @ModelAttribute("student") Student student, BindingResult result, RedirectAttributes redirectAttributes) {
+        if (result.hasErrors()) {
+            return "students/form";
+        }
+        studentService.create(student);
+        redirectAttributes.addFlashAttribute("message",student.getName() + "さんを登録しました");
+        return "redirect:/students";
     }
 
 }
